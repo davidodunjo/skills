@@ -5,16 +5,19 @@ My agent skills for coding work.
 Install with the `skills` CLI:
 
 ```bash
-npx skills add davidodunjo/skills
+bunx skills add davidodunjo/skills
 ```
 
 ## Skills
 
-- **writing-code**
-- **writing-tsx**
-- **pushing-changes**
-- **delegating-to-subagents**
-- **writing-prose**
-- **writing-powershell**
 - **challenging-scope**
+- **creating-skills**
+- **delegating-to-subagents**
+- **designing-uis**
+- **generating-wild-ideas**
+- **pushing-changes**
 - **scrutinizing-work**
+- **writing-code**
+- **writing-powershell**
+- **writing-prose**
+- **writing-tsx**
