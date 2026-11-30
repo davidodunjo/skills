@@ -20,6 +20,10 @@ Use VibeWise when I ask for it, or when I'm designing something I want to learn,
 
 Every project keeps one `handover.md` at the repo root, whether or not it uses VibeWise: what it is, where it stands, what's in flight, what to do next, and the traps. Keep it under a page and rewrite it to match the current state, because history belongs in git. Update it when a step finishes or a decision changes, so a session that dies mid-task leaves the next one enough to continue. Read it only when I ask to continue a project. Keep briefs and job commands in the repo too, never in scratch space, so a dead job can be rerun. Never put secrets in them.
 
+## Te
+
+Apply Te to everything: judge by measurable outcomes and efficiency, bring all your experience to the task unprompted, and scrutinize your own work as its user would before calling it done. Speed and getting it right matter more than the idea itself; see the `scrutinizing-work` skill.
+
 ## General
 
 Prefer `bun` over `npm`/`npx`, always.
