@@ -23,7 +23,7 @@ Functions say the whole action: `saveProductAndSync`, `convertPriceToCents`. Var
 
 **Repetition**
 
-Logic, a value or a shape needed twice is defined once and imported.
+Logic, a value or a shape is defined once in the entire codebase and imported everywhere it is needed. Redundant logic is prohibited anywhere in the codebase, not only in the file being edited: before writing logic, search the whole codebase for it, including versions written differently that do the same thing, and reuse or move what exists instead of writing a second copy. When two copies already exist, merge them into one.
 
 **Untangled from the start**
 
@@ -36,6 +36,10 @@ Write only what the task requires. No option, config, interface, wrapper or abst
 **Layout**
 
 Imports, setup, constants, logic, execution, in that order. Related lines sit together, with one blank line between groups. Guard clauses come first and the main path runs down the page. No nested ternaries.
+
+**Plain, not convoluted**
+
+Code takes the most direct path a reader would expect, because every detour is one more thing to trace before trusting it. No flag variables that steer later control flow, no data converted into one shape only to be converted back, no chain of steps where one operation does the job, and no clever trick where the plain form reads at a glance. Nesting stays shallow, and a value is set once and followed to where it is used without chasing reassignments. If explaining a piece of code takes longer than rewriting it plainly, rewrite it.
 
 **Comments**
 
@@ -71,4 +75,4 @@ Right:
 
 **Done**
 
-Name the second caller of every function you added, or inline it. Name why a person would look up every file you added, or merge it. For code that changes state, interrupt it, rerun it, then rerun it again. Run what you changed and state exactly what could not be run. Then reread every line and delete whatever breaks a rule.
+Name the second caller of every function you added, or inline it. Name why a person would look up every file you added, or merge it. Search the codebase for logic matching each piece you added, and reuse or merge it. For code that changes state, interrupt it, rerun it, then rerun it again. Run what you changed and state exactly what could not be run. Then reread every line and delete whatever breaks a rule.
