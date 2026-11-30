@@ -17,3 +17,4 @@ npx skills add davidodunjo/skills
 - **writing-prose**
 - **writing-powershell**
 - **challenging-scope**
+- **scrutinizing-work**
