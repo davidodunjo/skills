@@ -16,7 +16,6 @@ bunx skills add davidodunjo/skills
 - **designing-uis**
 - **generating-wild-ideas**
 - **pushing-changes**
-- **scrutinizing-work**
 - **writing-code**
 - **writing-powershell**
 - **writing-prose**
