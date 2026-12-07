@@ -16,9 +16,7 @@ In a project that uses TanStack Router, add `tsr.config.json` at the app root or
 }
 ```
 
-**Code looks like Fuse**
-
-`C:\Users\DavidOdunjo\Codebase\fuse-react-v16.0.0-vitejs-demo\src` is the reference for how component code is organised, spaced, grouped, named and split, and for how components use props. Before writing a component, read two or three of the same kind there, starting with `components/theme-layouts/layout1/components/navbar/style-2/NavbarStyle2Content.tsx` and a form such as `app/(control-panel)/pages/authentication/forgot-password/components/forms/ForgotPasswordPageForm.tsx`. Copy its shape, never the parts that break these rules: its comments, `key={index}`, `console.log`, a silent `return null`, and effects that copy one state into another.
+**File layout**
 
 A file runs imports, module constants and schemas, the prop type, the component, then `export default` on the last line, with one blank line between each. Inside the component, hooks sit together with no blank lines between them, then one blank line before each handler, before each early return and before the final `return`. JSX puts one attribute per line once there are two, and a blank line between sibling sections.
 
