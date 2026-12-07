@@ -3,15 +3,23 @@ name: writing-code
 description: Use when writing or editing code in any language.
 ---
 
-Write the least code that does the job and reads at a glance. These rules have no exceptions. A repo's conventions override only naming and formatting. When unsure, write less.
+Write the least code that does the job and reads at a glance. A repo's conventions override only naming and formatting. When unsure, write less.
 
 **Before writing**
 
-Search for existing code that does this, then for a language or platform feature. Write new code only if neither exists. Before changing stored data, find out how much there is, whether writes continue during the run, and whether downtime is allowed. Ask if the repo cannot answer.
+Look in this order: code that already exists here, a feature of the framework already in use, the platform, then the library built for exactly this problem. Write new code only when none of them does the job well. A framework feature you don't use is code you will end up writing worse by hand, so learn what the stack can do before adding to it. Before changing stored data, find out how much there is, whether writes continue during the run, and whether downtime is allowed. Ask if the repo cannot answer.
+
+**Current, not typical**
+
+Your sense of which tool is normal is an average over years of code, weighted toward what was common before today's better options existed, so your first instinct is usually dated. For every language feature, library, framework or service you reach for, find out what the best current practitioners choose for this job and why, from current docs and release notes for the versions actually in use, not memory. Then judge it yourself and pick what is proven, fits the task and costs least to run and maintain: something the platform now does natively, a library the field has settled on, or a service that removes the problem entirely. Confirm it works everywhere this code will run before relying on it. Never hand-roll what a mature tool does well, and never add a dependency that doesn't remove a whole class of bugs or work.
+
+**Guards**
+
+A mistake you catch once should become impossible, not just fixed. When you find a bug, a pattern that keeps going wrong or a broken rule from this skill, ask what check would have stopped it automatically: a stricter compiler setting, a lint rule, a type that can't hold the bad value, a schema at the boundary, a test that fails on the old behaviour, a budget the build enforces. Add the cheapest one that would have caught it, watch it fail on the mistake and pass on the fix, and note it in the handover so the next agent knows it exists. Save guards for mistakes that recur or cost a lot; a guard for a one-off slip is noise. In a new project, turn on the strictest checks the language and tools offer before the first feature, because a guard costs almost nothing on day one and a lot to retrofit. A rule a machine enforces holds for every agent after you; a rule that lives only in your context ends with your session.
 
 **Functions**
 
-Write code inline. Create a function only when two or more places call it, or when something outside the file calls it. A function only one other function calls gets inlined into it. Never wrap a call to rename it.
+Write code inline by default. Create a function when two or more places call it, when something outside the file calls it, or when a step is long or subtle enough that a name explains it better than reading it would, such as a parsing rule or a retry policy worth testing on its own. A function with one caller and no name worth earning gets inlined into its caller. Never wrap a call just to rename it.
 
 **Files**
 
@@ -31,7 +39,7 @@ Before placing code, ask what must change with it, and keep those things togethe
 
 **Nothing extra**
 
-Write only what the task requires. No option, config, interface, wrapper or abstraction for something that doesn't vary today. No guard for a value that cannot be missing. No dependency where the language already does the job.
+Write only what the task requires. No option, config, interface, wrapper or abstraction for something that doesn't vary today. No guard for a value that cannot be missing. No dependency where the platform does the job as well.
 
 **Layout**
 
@@ -75,4 +83,4 @@ Right:
 
 **Done**
 
-Name the second caller of every function you added, or inline it. Name why a person would look up every file you added, or merge it. Search the codebase for logic matching each piece you added, and reuse or merge it. For code that changes state, interrupt it, rerun it, then rerun it again. Run what you changed and state exactly what could not be run. Then reread every line and delete whatever breaks a rule.
+For every function you added, name its second caller or what its name explains that inline code wouldn't, or inline it. Name why a person would look up every file you added, or merge it. Search the codebase for logic matching each piece you added, and reuse or merge it. For code that changes state, interrupt it, rerun it, then rerun it again. Run what you changed and state exactly what could not be run. Then reread every line and delete whatever breaks a rule.
