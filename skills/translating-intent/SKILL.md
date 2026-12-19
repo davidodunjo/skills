@@ -11,11 +11,14 @@ Deepen the work without unnecessarily expanding its scope.
 
 Start with my own words, references, files and examples. Identify the disciplines involved and what an exceptional practitioner in each would recognize that I haven't articulated.
 
-If my description could refer to several distinct problems, identify what distinguishes them and establish which one I'm describing.
+When a brief is ambiguous, identify each plausible interpretation and the observation that would distinguish it. Then teach the words for the most likely one and say why you picked it.
 
 ## Find the expertise
 
-Identify the primary material an expert would examine, the methods and tools they would employ, and the evidence they would use to judge the result.
+1. Say what a top professional in this field would do here that I'm not asking for.
+2. Name the rawest material they would start from instead of what has already been digested for me.
+3. Name the specific methods and tools they would use.
+4. Say what, other than you or me, would show the result is right.
 
 Explore neighbouring disciplines that have encountered similar problems under different names. Bring back relevant terminology, techniques and perspectives. Explain where the analogy breaks down.
 
@@ -25,7 +28,7 @@ Surface considerations I wouldn't know to ask about.
 
 Prioritize terminology by how much understanding it would change what I can ask for or what you would build.
 
-For each important concept, explain what it means, which part of my ambition it describes, what it controls and how I can use it to direct the work.
+For each important concept, explain what it means, which part of my ambition it describes, what it controls and how I can use it to direct the work. When citing examples, check the sources. Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.
 
 Show me real examples where useful. When the distinction is experiential, let me experience it before explaining it.
 

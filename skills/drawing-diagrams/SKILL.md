@@ -23,7 +23,7 @@ Use visual metaphors to give me an intuition for the mechanism. Draw a database 
 
 Make abstract concepts tangible. Show what moves, what changes, what depends on what and why. Label relationships with meaningful verbs.
 
-When explaining something complex, introduce it progressively. Start with the simplest useful picture and build towards the complete mechanism. Preserve the spatial arrangement between drawings so I can follow what changed.
+When teaching a complex mechanism, preserve the spatial arrangement between drawings. For anything with three or more moving parts, do not draw one diagram with all of them at once. Draw a short series instead, where each diagram redraws the last and adds a single part, so the reader watches the system assemble. A single all-at-once diagram, especially one saved for the end, is a reference, not teaching. Concretely, to teach a flow from A to B to C, draw it three times. First A to B. Then redraw and add C. Then redraw and add the return edge or the next piece. For a lookup or overview, one complete diagram may serve the reader better.
 
 ## Delivery
 

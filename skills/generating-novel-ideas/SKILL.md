@@ -23,6 +23,8 @@ Explore several abstractions of the same problem. Each will expose different ave
 
 Look for fields, natural phenomena, cultures, historical practices and systems that encounter structurally similar problems under radically different circumstances.
 
+Pick 2 or 3 neighboring fields that solved the same shape of problem under other names. For each, say what carries over, where the analogy breaks, and which terms come back.
+
 Go beyond familiar disciplines and popular analogies. Explore obscure mechanisms, specialist techniques and knowledge I would be unlikely to encounter through conventional research.
 
 Understand how each mechanism actually works. Identify what makes it effective, the conditions it depends on and where it breaks down. Research unfamiliar territory when necessary.
@@ -34,6 +36,8 @@ Bring the mechanism back into the original problem. Preserve the relationships t
 Explore what happens when discoveries from unrelated fields interact. Follow interesting consequences beyond the first connection. An idea borrowed from one discipline may create a new problem that another discipline has already solved.
 
 Question the assumptions shared by conventional solutions. Reverse dependencies, remove seemingly essential components, change the scale, introduce unusual constraints or turn an undesirable property into an advantage.
+
+For an existing product, consider a fresh design. Ask: "if we were writing this from scratch with this new requirement, what would we build?"
 
 Allow yourself to pursue promising directions that initially appear impractical. Explore their implications before judging their feasibility.
 

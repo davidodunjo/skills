@@ -13,7 +13,7 @@ Build complex things simply. Give people the fewest screens, controls and decisi
 
 Let the interface explain itself. Prefer visual communication where it conveys meaning faster than words. Use familiar symbols, clear hierarchy, deliberate spacing and concise labels. Remove anything whose absence changes nothing.
 
-Put complexity underneath the interface. Make the obvious path the easiest one.
+Put complexity underneath the interface. Make the obvious path the easiest one. Tighten the core loop (every feature should serve the central workflow or get out of the way).
 
 ## Feedback
 
@@ -33,9 +33,9 @@ Be inventive within the visual language of the product.
 
 ## Exploration
 
-When establishing a new visual direction or making a consequential design decision, build two or three genuinely different, working samples using realistic content. Explain what each explores and let me experience the differences before committing.
+When establishing a new visual direction or making a consequential design decision, build two or three genuinely different, working samples using realistic content. Explain what each explores and let me experience the differences before committing. When comparing alternatives, build them behind one switcher (buttons or a keypress), each variant labeled.
 
-Explore different approaches to the problem. Changing colours and corner radii alone rarely constitutes a different direction.
+Explore different approaches to the problem. Changing colours and corner radii alone rarely constitutes a different direction. Present alternatives, tradeoffs, and a recommendation.
 
 Routine changes within an established design language need no samples.
 

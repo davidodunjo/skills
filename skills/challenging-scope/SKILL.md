@@ -19,13 +19,15 @@ Consider what would happen if we did nothing.
 
 Identify the assumptions underpinning the proposed solution. Consider what evidence would invalidate them.
 
-When multiple attempts fail to solve the same problem, identify and test their shared assumptions before attempting another fix.
+When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes.
 
-Investigate why the problem exists. Look for opportunities to eliminate the conditions that produce it.
+- Write the premise down: the one sentence every failed fix assumed.
+- Test it before the next fix. Find an observation that would come out differently if the premise were false, and make it. Look at how the failures are distributed, not only at how large they are.
+- If the evidence contradicts the premise, look for what the failures share that it did not predict. If one part always lands on the losing side, change what puts it there instead of adding a mechanism that cleans up after it.
 
 ## Subtract before adding
 
-Before introducing a new mechanism, consider whether removing an existing one would solve the problem.
+When evolving a system, remove complexity first, then build. Default to subtraction. Make simplification a continual investment. Leave the design slightly simpler and more capable behind the same or smaller surface than you found it.
 
 Prefer solutions that eliminate work entirely. Question every additional dependency, abstraction, configuration, background process and maintenance obligation.
 

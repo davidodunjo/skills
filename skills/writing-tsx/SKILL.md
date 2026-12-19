@@ -31,6 +31,8 @@ Pass only what the receiving component needs. Avoid forwarding props through com
 
 Prefer composition over accumulating configuration props and conditional behaviour. A growing collection of boolean props usually indicates competing responsibilities.
 
+When props or UI states are mutually exclusive, use a discriminated union. Model variants with a `kind` literal discriminant so impossible states can't be represented. No optional-field bags. For example, let a loaded state carry the result and a failed state carry the error.
+
 ## State
 
 Keep state close to where it is used. Give each piece of information one authoritative owner.
@@ -63,7 +65,7 @@ Make the component hierarchy communicate the structure of the interface without 
 
 Use the project's established form and validation tools. Prefer TanStack Form or React Hook Form with Zod for complex forms.
 
-Keep validation rules, default values and submission behaviour easy to locate. Derive types from schemas where appropriate.
+Keep validation rules, default values and submission behaviour easy to locate. Before hand-writing a property-by-property type guard, use the repository's runtime schema library and infer the type from the schema, such as `z.infer`.
 
 Handle pending submissions, validation failures, server errors and successful completion deliberately.
 

@@ -19,11 +19,15 @@ Name the person, system or mechanism responsible for an action. Make the relatio
 
 Replace vague claims with observable behaviour, specific examples and measurements. Attribute claims to identifiable sources.
 
-Keep qualifying words close to what they modify. Make every pronoun unambiguous. Rewrite any sentence that permits multiple interpretations.
+- Keep words like "only" and "not" next to the word they change.
+- Break up long noun strings.
+- Make every "it", "they", and "this" point at one obvious thing. Never use "this" or "which" to point at a whole clause.
+- Don't drop verbs, or the small words that show structure, such as "that".
+- Repeat the article in a series when it prevents a misread. Say which parts "and" or "or" joins.
 
 ## Voice
 
-Write naturally. Vary sentence length and rhythm. Give each paragraph a purpose.
+Mix sentence lengths. Split the sentence that carries two thoughts. Keep the long sentence that carries one. Give each paragraph a purpose.
 
 Express opinions directly and distinguish them from established facts. Let personality emerge through judgement, observation and occasional dry humour.
 
@@ -35,14 +39,21 @@ When editing my writing, preserve my voice, intentions and meaning. Improve the 
 
 Use Diátaxis to determine what kind of document the reader needs.
 
-- Tutorials teach through guided experience. Give the reader something to build and a visible outcome at each stage.
-- How-to guides help someone accomplish a specific task. Assume competence and provide direct instructions.
-- Reference material provides accurate information for lookup. Organize it around the system it describes.
-- Explanations develop understanding. Explore mechanisms, motivations, constraints and tradeoffs.
+- **Tutorial: learning by doing.** Say what the learner will build. Every step produces a visible result, and you say what they should see. Explanation gets one clause and a link.
+- **How-to: steps to a goal.** Solve the reader's problem. Assume competence. Action only. Allow forks. Name the guide by the task.
+- **Reference: facts for lookup.** Only describe. Be dry, complete, and sure. Mirror the structure of the thing described.
+- **Explanation: understanding and why.** One bounded topic. Give context: design decisions, history, constraints, alternatives. Opinion is allowed here and nowhere else.
 
 Keep these purposes distinct. Link to related material when the reader needs to move between them.
 
-Write procedures in the imperative. Give one instruction at a time. Place conditions and warnings before the actions they govern. Describe the expected result where it helps the reader verify progress.
+- Talk to the reader as "you", in the present tense.
+- Say who does what. Passive is fine only when the actor is unknown or beside the point.
+- Write instructions as commands. Put the condition before the instruction and the common case first.
+- Link with words that say where the link goes.
+- Headings carry the point, in sentence case. One h1 per page, no skipped levels.
+- Numbered lists for sequences, bullets for everything else. Introduce a list with a complete sentence. Keep items parallel.
+- Code goes in code font. UI elements go in bold. Use serial commas. Drop "etc.".
+- Put the warning or condition before the step it guards.
 
 Use exact commands, identifiers, paths and interface labels. Verify them against the actual implementation.
 
@@ -50,16 +61,22 @@ Keep READMEs short. Explain what the project does and how to get started. Move d
 
 ## Remove generated writing patterns
 
-Eliminate:
-
-- Generic introductions, praise, agreement openers and conversational filler.
-- Marketing language, exaggerated claims and manufactured enthusiasm.
-- Forced contrasts, artificial groups of three and rhetorical questions used for effect.
-- Vague attribution, unnecessary hedging and unsupported conclusions.
-- Decorative metaphors, invented jargon and abstract language where concrete language would work.
-- Trailing phrases that repeat a point or imply significance without explaining it.
-- Excessive headings, bold text, emojis and unnecessary punctuation.
-- Closing summaries that repeat what the reader just read.
+- No trailing "-ing" phrases that add no fact ("highlighting...", "ensuring...").
+- No vague attributions ("experts believe"). Name the source or delete.
+- Say "is" or "has", not "serves as", "stands as", "boasts", "features".
+- No "not just X, but Y". State the point.
+- Don't force ideas into threes.
+- No "from X to Y" unless X and Y sit on a real scale.
+- Don't bold every proper noun or acronym.
+- No bold label and colon that restates its line ("**Performance:** Performance improved..."). A bold lead-in that ends in a period and adds new detail is fine.
+- No decorative emojis.
+- No chatbot phrases ("I hope this helps!", "Let me know if...").
+- No praise or agreement openers. Respond directly.
+- Cut filler. "In order to" becomes "to". Delete "it is important to note that".
+- No generic conclusions. State specific plans or facts.
+- Say what it does, not how it feels. Name the mechanism or the number. Cut a sentence that could appear unchanged in another project's docs.
+- One idea per sentence. Split a sentence the reader has to reread.
+- Cut adverbs or use a stronger verb. Give the number.
 
 Avoid em dashes and semicolons. Prefer sentences that stand on their own.
 
@@ -67,7 +84,7 @@ Avoid em dashes and semicolons. Prefer sentences that stand on their own.
 
 Read the finished piece as someone encountering it for the first time.
 
-Check every factual claim. Identify sentences that could appear unchanged in an unrelated piece of writing. Make them specific or remove them.
+Check every factual claim. Preserve conditions and caveats that affect the reader's decision.
 
 Read for rhythm, ambiguity and unnecessary effort. Rewrite anything the reader would need to read twice.
 
