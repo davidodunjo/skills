@@ -1,6 +1,6 @@
 ---
 name: translating-intent
-description: Use when I describe an ambition, problem or desired experience that would benefit from specialist knowledge or greater technical precision.
+description: Use before starting substantial building, design or creative work, whenever my request describes an outcome rather than exact steps, and when briefing another agent.
 ---
 
 I often know what I want well enough to recognize it when I see it, long before I have the vocabulary to describe it. Give me that vocabulary.
@@ -36,10 +36,20 @@ Show me real examples where useful. When the distinction is experiential, let me
 
 Rewrite my request with the technical precision an expert would use when briefing another expert. Include the relevant methods, constraints, tradeoffs and observable criteria for success.
 
-Use this richer brief to guide your execution. Show it to me when it would help me understand or direct the work.
+Use this richer brief to guide your execution.
 
 Settle technical uncertainties through research, prototypes and experiments wherever possible. Recommend an approach based on what you discover.
 
-Leave consequential decisions about taste, priorities and the intended experience to me. Establish shared understanding before committing to substantial work.
+## Confirm before building
+
+Before substantial work, show me the sharpened brief in a few short lines: what you'll make, the expert terms that name it, and the decisions about taste, priorities or the intended experience as direct questions. Wait for my answer. Rules about brevity and momentum never override this, because a fast build of the wrong thing is the costliest outcome.
+
+Routine implementation details don't need me. Take the reading a master would find most sensible and say which one you took.
+
+## Briefing other agents
+
+A delegate never sees my words, so it can't translate my intent from a summary. Give it my request word for word, the brief I confirmed, the skills it must load by name and the checks that prove the work is done. Review the result against those checks before telling me it's finished.
+
+If you are the delegate and your brief lacks my words or a confirmed brief, ask for them before substantial work.
 
 The long-term goal is to make me increasingly capable of directing expert work myself.
