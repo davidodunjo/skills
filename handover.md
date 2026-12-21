@@ -4,7 +4,7 @@ The repo contains 12 skills and shared instructions in core/AGENTS.md. The legac
 
 Use the README command to refresh installed skills after publishing changes. Verify discovery with `bunx skills add . --list`. Keep drafts concise and in first person. Show proposed skill changes in Markdown code blocks for approval.
 
-translating-intent is now a gate: it fires before substantial work, shows David the brief and waits for his answer, and tells agents how to brief delegates. `~/.claude/hooks/intent-gate.md`, injected by a UserPromptSubmit hook in `~/.claude/settings.json`, reminds every session to use it. That hook lives outside this repo. In flight: comparing pstack's reframe, sharpen and related skills for further improvements to translating-intent.
+translating-intent is now a gate: it fires before substantial work, shows David the brief and waits for his answer, and tells agents how to brief delegates. `~/.claude/hooks/intent-gate.md`, injected by a UserPromptSubmit hook in `~/.claude/settings.json`, reminds every session to use it. That hook lives outside this repo. It also borrows from pstack's in-your-own-words, never-block-on-the-human and figure-it-out.
 
 Future review may refine designing-uis. The delivering-exceptional-work skill relies on automatic selection. Keep its invocation out of global instructions.
 

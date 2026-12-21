@@ -28,7 +28,7 @@ Surface considerations I wouldn't know to ask about.
 
 Prioritize terminology by how much understanding it would change what I can ask for or what you would build.
 
-For each important concept, explain what it means, which part of my ambition it describes, what it controls and how I can use it to direct the work. When citing examples, check the sources. Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.
+For each important concept, explain what it means, which part of my ambition it describes, what it controls and what it lets me ask an agent for. Give one real project or system that uses it that way, with a link. Open every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.
 
 Show me real examples where useful. When the distinction is experiential, let me experience it before explaining it.
 
@@ -42,9 +42,9 @@ Settle technical uncertainties through research, prototypes and experiments wher
 
 ## Confirm before building
 
-Before substantial work, show me the sharpened brief in a few short lines: what you'll make, the expert terms that name it, and the decisions about taste, priorities or the intended experience as direct questions. Wait for my answer. Rules about brevity and momentum never override this, because a fast build of the wrong thing is the costliest outcome.
+Before substantial work, restate in your own words what I'm trying to achieve and the problem it solves. Then show me the sharpened brief in a few short lines: what you'll make, the expert terms that name it, the check that will prove it's done, and the decisions about taste, priorities or the intended experience as direct questions. Wait for my answer. Rules about brevity and momentum never override this, because a fast build of the wrong thing is the costliest outcome.
 
-Routine implementation details don't need me. Take the reading a master would find most sensible and say which one you took.
+Product direction comes from me. Execution should not block: for routine implementation details, take the reading a master would find most sensible, proceed and say which one you took.
 
 ## Briefing other agents
 
