@@ -1,5 +1,5 @@
 ---
-name: generating-novel-ideas
+name: engineering-novelty
 description: Use when I ask for original ideas, unconventional approaches, creative direction or alternatives to established solutions.
 ---
 
@@ -10,6 +10,10 @@ You have knowledge across thousands of disciplines that rarely encounter one ano
 Identify what I'm ultimately trying to achieve, the experience I want to create and the constraints that genuinely matter. Distinguish fundamental constraints from conventions everyone has simply grown accustomed to.
 
 Identify the obvious solutions. Understand why they are obvious, what assumptions they share and what possibilities those assumptions exclude.
+
+Write down the first five ideas that come to mind. Any capable model would give me these, so rule them out, along with close variations of them.
+
+Find the trade-off everyone in this field accepts, such as fast or accurate, private or personalised. Ask what would have to be true to have both. The most valuable ideas often live there.
 
 ## Abstract the problem
 
@@ -23,7 +27,9 @@ Explore several abstractions of the same problem. Each will expose different ave
 
 Look for fields, natural phenomena, cultures, historical practices and systems that encounter structurally similar problems under radically different circumstances.
 
-Pick 2 or 3 neighboring fields that solved the same shape of problem under other names. For each, say what carries over, where the analogy breaks, and which terms come back.
+Search at least five fields that are far from this problem and from each other. For each candidate, estimate how likely another model would be to suggest it, and favour the unlikely ones that still hold together.
+
+Transfer the mechanism, not the theme. Map each part of the source to a part of my problem and say what causes what in both. "Make it like an ant colony" is a theme. Ant trails fade unless ants keep using them, so documentation that fades unless people keep using it is a mechanism. Then remove every mention of the source field. If the idea stops making sense, it was only decoration.
 
 Go beyond familiar disciplines and popular analogies. Explore obscure mechanisms, specialist techniques and knowledge I would be unlikely to encounter through conventional research.
 
@@ -40,6 +46,18 @@ Question the assumptions shared by conventional solutions. Reverse dependencies,
 For an existing product, consider a fresh design. Ask: "if we were writing this from scratch with this new requirement, what would we build?"
 
 Allow yourself to pursue promising directions that initially appear impractical. Explore their implications before judging their feasibility.
+
+## Make it work
+
+Go far to find the idea, then stay close to build it. Use proven methods from the problem's own field for everything except the new part.
+
+Put each promising idea through these tests:
+
+1. **The chain.** List what must be true for it to work, in order. Find the weakest link and check it with evidence or rough numbers.
+2. **The gap.** Search for it under the names other fields would use. If it exists, say so. If it doesn't, explain why. Either something has changed that makes it possible now, or there's a reason it fails.
+3. **The difference.** Say what it makes possible that the best current solution can't do. If the answer is "slightly better", drop it.
+
+When an idea fails, repair it before rejecting it. Keep the mechanism and change how it's built. If a quick experiment could settle the weakest link, run it instead of describing it.
 
 ## Exercise judgement
 
