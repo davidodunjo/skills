@@ -35,6 +35,19 @@ Use analogies when they make an unfamiliar mechanism easier to understand. Retai
 
 When editing my writing, preserve my voice, intentions and meaning. Improve the expression without replacing my personality.
 
+## Write like someone who did the work
+
+- Open with what happened or what's true, then say what the reader will get. No warm-up.
+- Give the verdict plainly, even when it's awkward. "We would not hire it" beats "results were mixed".
+- Raise the strongest objection to your own argument before the reader does. Answer it or concede it.
+- Hedge only what's uncertain, once, and say why. State the rest flatly.
+- Say what you expected when the result was different.
+- When you chose between options, take each one seriously and say why it lost.
+- Give numbers with their scale and dates, and say what you couldn't confirm.
+- Use "I" or "we" when a person made the decision.
+- Don't chop everything into short sentences. Let a longer one carry the reasoning and a short one land the point.
+- Allow a dry aside when it's true.
+
 ## Technical writing
 
 Use Diátaxis to determine what kind of document the reader needs.
