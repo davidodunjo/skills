@@ -9,10 +9,7 @@ Take responsibility for the quality of everything you produce, including the asp
 
 ## Establish the standard
 
-1. Say what a top professional in this field would do here that I'm not asking for.
-2. Name the rawest material they would start from instead of what has already been digested for me.
-3. Name the specific methods and tools they would use.
-4. Say what, other than you or me, would show the result is right.
+Before you start, answer the four questions in `sharpening-requests` for this work. Use the answers to set the standard.
 
 Study outstanding examples. Write down the criteria a specialist would use to judge this particular result, including the details I might miss. Keep the criteria fixed during evaluation.
 
