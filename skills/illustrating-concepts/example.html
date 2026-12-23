@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why slow queries exhaust a connection pool</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=Schibsted+Grotesk:wght@400..600&display=block">
 <style>
   :root { --ink:#1c1b19; --card:#fffdf8; --clay:#d97757; --green:#75895a; }
   * { box-sizing:border-box; }
   body { margin:0; min-height:100vh; background:#e6e4da; color:var(--ink); display:flex; flex-direction:column;
          justify-content:center; align-items:center; padding:12px; }
   svg { width:100%; max-width:1180px; max-height:calc(100vh - 80px); display:block; }
-  text { font-family:Georgia,'Times New Roman',serif; text-anchor:middle; fill:var(--ink); font-variant-numeric:lining-nums; }
+  text { font-family:Fraunces,Georgia,serif; font-weight:350; font-variation-settings:'SOFT' 100,'WONK' 0; text-anchor:middle; fill:var(--ink); font-variant-numeric:lining-nums; }
   .controls { width:100%; max-width:560px; display:flex; gap:14px; align-items:center; padding-top:10px; }
-  button { font:16px Georgia,serif; color:var(--ink); background:none; border:0; border-bottom:2px solid var(--ink); padding:4px 0; width:58px; cursor:pointer; }
+  button { font:500 15px 'Schibsted Grotesk','Segoe UI',sans-serif; color:var(--ink); background:none; border:0; border-bottom:2px solid var(--ink); padding:4px 0; width:58px; cursor:pointer; }
   input { flex:1; min-width:0; accent-color:var(--ink); }
   :focus-visible { outline:3px solid var(--clay); outline-offset:3px; }
 </style>

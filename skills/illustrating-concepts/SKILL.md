@@ -29,25 +29,47 @@ Use one short line of text per step. I should be able to follow the idea from th
 
 Give colour meaning and keep it consistent throughout. Pair it with a label or shape so it never carries the meaning alone. Label relationships with meaningful verbs. Resist the temptation to represent everything as labelled rectangles connected by arrows.
 
-## Stills: Theo's whiteboard
+## The style: ink and paper
 
-Draw like an experienced engineer explaining something on a whiteboard. I like Theo Browne's style of technical illustration. Hand-drawn shapes, handwritten labels, expressive arrows, deliberate use of colour and plenty of breathing room.
+Draw everything in the hand-drawn style of Anthropic's illustrations and explainer videos, whether it's a diagram, an animation or a cover.
 
-Use Excalidraw. Never use Mermaid. Keep the editable .excalidraw source and render a PNG.
-
-## Motion: Claude's ink and paper
-
-Follow the hand-drawn animation in Claude's explainer videos. Start from the brush functions in [example.html](example.html) instead of writing new ones.
-
-- **Ink.** Use thick, uneven, round-ended lines. Redraw every line slightly differently six times a second, even when nothing else moves. That is what makes it feel hand-drawn.
-- **Paper.** Use flat cut-out shapes in white or one accent colour, sitting slightly out of line with the ink. No gradients or shadows.
-- **Background.** Use warm paper. Shift the whole background to a soft clay when the story turns.
-- **Type.** Use a short serif title, small serif labels and one large number when quantity is the point.
+- **Ink.** Use thick, uneven, round-ended black lines, as if from a brush.
+- **Paper.** Use flat cut-out shapes in off-white or one accent colour, sitting slightly out of line with the ink. No gradients or shadows.
+- **Background.** Use warm paper or one flat, muted colour.
 - **Objects.** Draw real things, such as keys, hands, batteries and buildings. Use scribbles for text nobody needs to read.
+- **Space.** Leave plenty of it.
+
+Lettering carries as much of the style as the line does. Use the same fonts as my documents:
+
+- **Fraunces** for titles, large numbers and the names under objects. Weight 300 to 350, `SOFT` 100, `WONK` 0.
+- **Schibsted Grotesk** for text inside shapes, axis labels, captions and controls.
+- **JetBrains Mono** for code.
+
+Start from the drawing functions in [example.html](example.html) instead of writing new ones. Never use Mermaid.
+
+## Stills
+
+Use a short title, small labels beside the parts they name and one large number when quantity is the point. Draw arrows and connecting lines in ink. When a diagram needs boxes, use paper shapes with short labels inside.
+
+Build each still as an SVG in an HTML file. Keep that file as the editable source and render a PNG from it.
+
+## Motion
+
+Redraw every line slightly differently six times a second, even when nothing else moves. That is what makes it feel hand-drawn. Shift the whole background to a soft clay when the story turns.
 
 Draw objects on as continuous pen strokes of about half a second, then bring in their labels. Carry objects from one scene into the next instead of cutting. Zoom out when scale is the point. Hold the last frame on the answer. Aim for about 30 seconds.
 
 Build one self-contained HTML file with SVG. Draw every frame as a function of time, so any moment can be scrubbed to or checked. Include play, replay and a scrubber. With reduced motion set, open on the final frame. If one variable drives the outcome, consider letting me change it once the animation ends.
+
+## Covers and chapter openers
+
+Use one drawing to stand for the whole idea. It sets the mood and doesn't need labels. Start from the `cut`, `ink` and `hand` functions in the `designing-documents` template.
+
+- Pick a verb first: connect, stack, untangle, hold, climb. Draw the action, not the topic.
+- Use one or two paper shapes with straight, faceted edges, and one heavy ink line that acts on them.
+- Bring in a hand when a person is doing something. It should reach, hold or point at the object, drawn as one or two continuous lines. Leave it out when the object says enough.
+- Let the ink run past the paper, and leave most of the page empty.
+- Reuse a small set of motifs across a document, so it feels like one family.
 
 ## Delivery
 
