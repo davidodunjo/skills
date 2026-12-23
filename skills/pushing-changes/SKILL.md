@@ -23,7 +23,7 @@ Show me what changed. Give the PR a clear title, explain what changed and why in
 
 Prefer a short recording of the actual feature working. Show the bug before and after the fix when possible. Cut waiting and unrelated navigation. Use screenshots for static changes.
 
-For behaviour I can't see directly, draw the mechanism in Excalidraw. Use a hand-drawn whiteboard style with short labels, purposeful arrows and selective colour. Never use Mermaid.
+For behaviour I can't see directly, draw the mechanism with `illustrating-concepts`.
 
 A diagram explains how something works. Pair it with a concrete verification result. If you couldn't capture or verify something, say so briefly.
 
