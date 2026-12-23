@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why slow queries exhaust a connection pool</title>
+<style>
+  :root { --ink:#1c1b19; --card:#fffdf8; --clay:#d97757; --green:#75895a; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:#e6e4da; color:var(--ink); display:flex; flex-direction:column;
+         justify-content:center; align-items:center; padding:12px; }
+  svg { width:100%; max-width:1180px; max-height:calc(100vh - 80px); display:block; }
+  text { font-family:Georgia,'Times New Roman',serif; text-anchor:middle; fill:var(--ink); font-variant-numeric:lining-nums; }
+  .controls { width:100%; max-width:560px; display:flex; gap:14px; align-items:center; padding-top:10px; }
+  button { font:16px Georgia,serif; color:var(--ink); background:none; border:0; border-bottom:2px solid var(--ink); padding:4px 0; width:58px; cursor:pointer; }
+  input { flex:1; min-width:0; accent-color:var(--ink); }
+  :focus-visible { outline:3px solid var(--clay); outline-offset:3px; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 960 540" role="img" aria-labelledby="t d">
+  <title id="t">Why slow queries exhaust a connection pool</title>
+  <desc id="d">A rack holds three keys, each an open database connection. Requests borrow a key and return it. With fast queries nobody waits. With slow queries, the same traffic and the same three keys leave a growing line.</desc>
+  <g id="art"></g>
+</svg>
+<div class="controls">
+  <button id="play">Pause</button>
+  <input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Position in the animation">
+</div>
+<script>
+/* ---------- The hand: brush lines that are redrawn slightly differently six times a second ---------- */
+const BOIL = 6;                       // redraws per second
+const clamp = x => Math.max(0, Math.min(1, x));
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const mix = (a, b, p) => a + (b - a) * p;
+const at = (t, start, length) => ease((t - start) / length);
+const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return (s - Math.floor(s)) * 2 - 1; };
+const wobble = (x, seed) => { const i = Math.floor(x); return mix(hash(i + seed), hash(i + 1 + seed), ease(x - i)); };
+let boil = 0;
+
+function resample(points, gap = 5) {
+  const out = [points[0]];
+  for (let i = 1; i < points.length; i++) {
+    const [ax, ay] = points[i - 1], [bx, by] = points[i], n = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) / gap));
+    for (let k = 1; k <= n; k++) out.push([mix(ax, bx, k / n), mix(ay, by, k / n)]);
+  }
+  return out;
+}
+// The overall shape stays put (id) while a smaller part of the wobble changes with each redraw (boil).
+const shaken = (points, id, amount) => resample(points).map(([x, y], i) => [
+  x + amount * (wobble(i / 9, id * 97) + .55 * wobble(i / 6, id * 97 + boil * 31)),
+  y + amount * (wobble(i / 9, id * 97 + 500) + .55 * wobble(i / 6, id * 97 + boil * 31 + 500))]);
+const smooth = p => p.map(([x, y], i) => { const [nx, ny] = p[(i + 1) % p.length]; return `${i ? 'Q' + x.toFixed(1) + ' ' + y.toFixed(1) + ' ' : 'M'}${((x + nx) / 2).toFixed(1)} ${((y + ny) / 2).toFixed(1)}`; }).join('') + 'Z';
+
+// A brush stroke. `drawn` runs 0 to 1, so a shape can appear as one continuous movement of the pen.
+function stroke(points, id, { width = 3.6, drawn = 1, color = 'var(--ink)', shake = 1.1 } = {}) {
+  if (drawn <= 0) return '';
+  let p = shaken(points, id, shake); p = p.slice(0, Math.max(2, Math.ceil(p.length * drawn)));
+  const left = [], right = [];
+  p.forEach(([x, y], i) => {
+    const [ax, ay] = p[Math.max(0, i - 1)], [bx, by] = p[Math.min(p.length - 1, i + 1)], l = Math.hypot(bx - ax, by - ay) || 1;
+    const w = width / 2 * (1 + .28 * wobble(i / 5, id * 53 + boil * 17));
+    left.push([x - (by - ay) / l * w, y + (bx - ax) / l * w]); right.unshift([x + (by - ay) / l * w, y - (bx - ax) / l * w]);
+  });
+  const cap = ([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${width * .48}" fill="${color}"/>`;
+  return `<path d="${smooth([...left, ...right])}" fill="${color}"/>${cap(p[0])}${cap(p.at(-1))}`;
+}
+// Flat cut paper. It never lines up perfectly with the ink drawn over it.
+const paper = (points, id, color, opacity = 1) => opacity <= 0 ? '' : `<path d="${smooth(shaken([...points, points[0]], id, 1.3))}" fill="${color}" opacity="${opacity}"/>`;
+const arc = (cx, cy, rx, ry, from, to, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const a = mix(from, to, i / n) * Math.PI * 2; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+const move = (x, y, art, o = 1) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" opacity="${o}">${art}</g>`;
+const words = (x, y, size, text, o = 1) => o <= 0 ? '' : `<text x="${x}" y="${y}" font-size="${size}" opacity="${o}">${text}</text>`;
+
+/* ---------- The objects ---------- */
+const key = (id, drawn) => stroke([...arc(0, -12, 10, 10, .25, 1.25), [0, 26], [10, 26], [0, 26], [0, 16], [8, 16]], id, { width: 3.8, drawn, shake: .8 });
+const scribble = Array.from({ length: 29 }, (_, i) => [-14 + i, 1 + 5 * Math.sin(i * .95)]);
+const slip = (id, color, done) => paper([[-23, -16], [23, -17], [24, 16], [-22, 17]], id, color)
+  + stroke([[-23, -17], [23, -17], [23, 17], [-23, 17], [-23, -18]], id + .5, { width: 3, shake: .8 })
+  + (done ? stroke([[-9, 0], [-2, 8], [11, -8]], id + .7, { width: 3.6, shake: .5, color: 'var(--card)' }) : stroke(scribble, id + .7, { width: 2.4, shake: .5 }));
+const PEGS = [414, 480, 546], PEG_Y = 160, SLOTS = [262, 330, 398], SLOT_X = 706, LINE_Y = 330;
+const database = d => paper([[766, 252], [796, 236], [850, 230], [882, 244], [886, 420], [850, 438], [790, 436], [768, 424]], 3, 'var(--card)', ease(d * 2 - 1))
+  + stroke([...arc(832, 236, 56, 17, .5, 1.5), [776, 420], ...arc(832, 420, 56, 17, .5, 0), [888, 236]], 4, { drawn: d });
+const rack = d => paper([[374, 114], [590, 111], [592, 130], [372, 133]], 5, 'var(--card)', ease(d * 2 - 1))
+  + stroke([[378, 108], [584, 108], [584, 127], [378, 127], [378, 107]], 6, { drawn: d }) + PEGS.map((x, i) => stroke([[x, 128], [x, 137]], 7 + i, { drawn: clamp(d * 3 - 2) })).join('');
+
+/* ---------- The story: one continuous run in which only the query time changes ---------- */
+const TRAVEL = .9, RETURN = .5, EVERY = 1.1, FAST = 6.5, SLOW = 13.2, END = 26.6, DURATION = 30;
+const titles = [[.2, 'Why do slow queries make everyone wait?'], [2.6, 'Every request borrows a key'], [FAST, 'Fast queries: keys come back in time'], [SLOW, 'Slow queries: same traffic, same three keys'], [END + .2, 'Keys are held longer, so the line grows']];
+const requests = [];
+{
+  const free = [0, 0, 0]; let last = 0;
+  const arrivals = [2.4]; for (let a = FAST + .4; a < END; a += EVERY) arrivals.push(a);
+  for (const arrive of arrivals) {
+    const k = free.indexOf(Math.min(...free)), start = Math.max(arrive + .6, free[k], last + .2);
+    const done = start + TRAVEL + (arrive < FAST ? 1.3 : arrive < SLOW ? .9 : 6);
+    free[k] = done + RETURN; last = start; requests.push({ arrive, start, done, key: k });
+  }
+}
+
+function render(t) {
+  boil = Math.floor(t * BOIL);
+  const u = Math.min(t, END), keys = PEGS.map(x => [x, PEG_Y]);
+  let slips = '', waiting = 0;
+  requests.forEach((r, i) => {
+    if (u < r.arrive || u > r.done + .7) return;
+    const ahead = requests.slice(0, i).reduce((n, q) => n + 1 - at(u, q.start, .35), 0);
+    const qx = mix(-40, 374 - ahead * 54, at(u, r.arrive, .6)), p = at(u, r.start, TRAVEL);
+    const viaX = PEGS[r.key] + 40, viaY = 226, sy = SLOTS[r.key];
+    const x = (1 - p) ** 2 * qx + 2 * p * (1 - p) * viaX + p * p * SLOT_X, y = (1 - p) ** 2 * LINE_Y + 2 * p * (1 - p) * viaY + p * p * sy;
+    const waits = u > r.arrive + .75 && u < r.start; if (waits) waiting++;
+    const color = u >= r.done ? 'var(--green)' : waits ? 'var(--clay)' : 'var(--card)';
+    slips += move(x, y - 40 * at(u, r.done + .2, .5), slip(20 + i, color, u >= r.done), 1 - at(u, r.done + .3, .4));
+    if (u >= r.start && u < r.done) {
+      slips += stroke([[SLOT_X + 28, sy], [774, sy]], 200 + i, { drawn: at(u, r.start + TRAVEL, .2) });
+      const c = at(u, r.start + TRAVEL * .15, TRAVEL * .5);
+      keys[r.key] = [mix(PEGS[r.key], x - 44, c), mix(PEG_Y, y - 6, c)];
+    } else if (u >= r.done && u < r.done + RETURN) {
+      const b = at(u, r.done, RETURN);
+      keys[r.key] = [mix(SLOT_X - 44, PEGS[r.key], b), mix(sy - 6, PEG_Y, b) - 60 * Math.sin(Math.PI * b)];
+    }
+  });
+  let art = '';
+  const pink = at(t, SLOW, .7);
+  document.body.style.background = `color-mix(in srgb, #ecc8b8 ${pink * 100}%, #e6e4da)`;
+  titles.forEach(([start, text], i) => { const next = titles[i + 1]?.[0] ?? 1e9; art += words(480, 58, 31, text, at(t, start, .5) * (1 - at(t, next - .35, .35))); });
+  art += rack(at(t, .5, .8)) + words(480, 96, 18, 'connection pool', at(t, 1.1, .4));
+  art += database(at(t, .9, .9)) + words(832, 474, 18, 'database', at(t, 1.6, .4));
+  art += stroke([[34, 362], [408, 362]], 1, { drawn: at(t, 1.3, .7) }) + words(220, 394, 18, 'requests', at(t, 1.8, .4));
+  art += slips + keys.map(([x, y], i) => move(x, y, key(11 + i, at(t, 1.2 + i * .15, .5)))).join('');
+  art += words(480, 222, 17, 'each key is an open connection', at(t, 1.9, .4) * (1 - at(t, 2.9, .3)));
+  const count = at(t, FAST + .3, .4);
+  art += words(480, 482, 60, waiting, count) + words(480, 510, 18, 'waiting', count);
+  $('art').innerHTML = art; $('scrub').value = t;
+}
+
+const $ = id => document.getElementById(id);
+let t = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, before;
+$('scrub').max = DURATION;
+if (!playing) t = DURATION;
+const label = () => $('play').textContent = playing ? 'Pause' : t >= DURATION ? 'Replay' : 'Play';
+window.seek = x => { playing = false; t = x; render(t); label(); };
+$('scrub').oninput = e => seek(+e.target.value);
+$('play').onclick = () => { if (t >= DURATION) t = 0; playing = !playing; label(); };
+(function frame(now) {
+  if (playing && before) { t = Math.min(DURATION, t + (now - before) / 1000); if (t >= DURATION) playing = false; render(t); label(); }
+  before = now; requestAnimationFrame(frame);
+})();
+render(t); label();
+</script>
+</body>
+</html>
