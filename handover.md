@@ -8,6 +8,8 @@ Three skills replace translating-intent, each closely following one of Lauren Ta
 
 explaining-concepts (written) and illustrating-concepts (drawn) are a pair, built from a study of Anthropic's explainer videos, essays, docs and Claude Academy. explaining-concepts also takes four habits from Microsoft Copilot: the parts map, showing the real thing, numbered steps and the recap. illustrating-concepts replaces drawing-diagrams: stills follow Theo Browne's whiteboard style in Excalidraw, motion follows Claude's hand-drawn style using the brush functions in its example.html. Installed copies of drawing-diagrams must be removed by hand after refreshing.
 
+engineering-novelty replaces generating-novel-ideas. It rules out obvious ideas first, carries mechanisms over from distant fields, then tests whether each idea works and is new. Compare it with the old version on the same problem before refining it further. Installed copies of generating-novel-ideas must be removed by hand after refreshing.
+
 Future review may refine designing-uis. The delivering-exceptional-work skill relies on automatic selection. Keep its invocation out of global instructions.
 
 Every skill except explaining-concepts includes verbatim pstack excerpts. Keep the pinned sources and MIT notice in its PSTACK-LICENSE.txt when editing or distributing it.
