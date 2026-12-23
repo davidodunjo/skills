@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When the Keys Run Out</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Schibsted+Grotesk:wght@400..600&family=JetBrains+Mono&display=block">
+<style>
+  @page { size: 11in 8.5in; margin: 0; }
+  :root { --serif:Fraunces,Georgia,serif; --sans:'Schibsted Grotesk','Segoe UI',sans-serif; --mono:'JetBrains Mono',Consolas,monospace;
+          --ink:#141413; --paper:#faf9f5; --quiet:#f4f2ea; --rule:#d9d4c6; --mute:#6f6a5f; --accent:#b4552f;
+          --clay:#d97757; --green:#629987; --violet:#827dbd; --mint:#bcd1ca; --lavender:#cbcadb; --peach:#ebc9b7; --sky:#6a9bcc; --olive:#788c5d; }
+  * { box-sizing:border-box; margin:0; }
+  body { color:var(--ink); font:350 9pt/1.56 var(--serif); font-variation-settings:"SOFT" 100,"WONK" 0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .page { position:relative; width:11in; height:8.5in; padding:.72in .75in; overflow:hidden; break-after:page; background:#fff; }
+  .page:last-of-type { break-after:auto; }
+  .num { position:absolute; right:.75in; bottom:.42in; font:7.5pt var(--sans); color:var(--mute); }
+  .sans, h3, h4, .chip, th, .toc, .fig figcaption, .label { font-family:var(--sans); }
+  h1 { font-weight:300; font-variation-settings:"opsz" 40,"SOFT" 100,"WONK" 0; word-spacing:-.05em; font-size:56pt; line-height:1.04; letter-spacing:-.025em; max-width:8in; }
+  h2 { font-weight:300; font-variation-settings:"opsz" 36,"SOFT" 100,"WONK" 0; word-spacing:-.05em; font-size:30pt; line-height:1.1; letter-spacing:-.018em; }
+  h3 { font-weight:600; font-size:11pt; line-height:1.3; margin:0 0 .07in; break-after:avoid; }
+  p, ul, ol, table, .box, figure, pre { margin-bottom:.13in; }
+  p + h3, ul + h3, ol + h3, .box + h3, table + h3, figure + h3 { margin-top:.24in; }
+  .chip { display:inline-block; font-size:10.5pt; font-weight:500; line-height:1.25; border:1px solid currentColor; border-radius:.11in; padding:.035in .11in .045in; }
+  .cover { background:var(--clay); }
+  .cover .sub { font:400 16pt/1.35 var(--sans); max-width:6in; margin-top:.28in; }
+  .cover .by { position:absolute; left:.75in; bottom:.7in; font:500 10pt var(--sans); }
+  .opener { display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; gap:.24in; padding-bottom:.74in; } .opener h2 { font-size:48pt; line-height:1.04; max-width:8in; }
+  .opener svg { position:absolute; right:.7in; top:.55in; width:5in; height:4.9in; overflow:visible; }
+  .toc { margin-top:.5in; width:4.7in; font-weight:500; font-size:11pt; }
+  .toc div { display:flex; justify-content:space-between; padding:.09in 0; }
+  .toc small { display:block; font-weight:400; font-size:9pt; color:var(--mute); }
+  .text h2 { margin:.17in 0 .42in; }
+  .cols { columns:2; column-gap:.55in; column-fill:auto; height:5.65in; }
+  .lead { font-size:12pt; line-height:1.42; }
+  ul, ol { padding-left:.2in; } li { margin-bottom:.055in; } li::marker { color:var(--mute); }
+  .box { background:var(--quiet); border-radius:7px; padding:.15in .18in; break-inside:avoid; }
+  .box > :last-child { margin-bottom:0; }
+  .label { font-size:8pt; font-weight:600; color:var(--accent); margin-bottom:.04in; }
+  table { width:100%; border-collapse:collapse; font-size:8.6pt; line-height:1.4; break-inside:avoid; }
+  th { text-align:left; font-size:8.5pt; font-weight:600; background:var(--quiet); }
+  td, th { padding:.065in .09in; border-bottom:1px solid var(--rule); vertical-align:top; }
+  pre { font:8pt/1.5 var(--mono); background:var(--quiet); border-radius:7px; padding:.12in .16in; white-space:pre-wrap; break-inside:avoid; }
+  code { font:.9em var(--mono); }
+  figure { break-inside:avoid; background:var(--quiet); border-radius:7px; padding:.15in .18in; }
+  figure svg { width:100%; display:block; }
+  figcaption { font:8.4pt/1.4 var(--sans); color:var(--mute); margin-top:.06in; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <h1>When the Keys<br>Run Out</h1>
+  <p class="sub">Why slow queries freeze a healthy app, and how to get it moving again.</p>
+  <p class="by">A short field guide</p>
+</section>
+
+<section class="page">
+  <h2>Contents</h2>
+  <div class="toc">
+    <div><span>One rack, three keys<small>What a connection pool is</small></span><span>3</span></div>
+    <div><span>The line grows<small>What happens when queries slow down</small></span><span>5</span></div>
+    <div><span>Getting the keys back<small>What to check first, and what to change</small></span><span>7</span></div>
+    <div><span>What to remember<small>What this guide leaves out, and the short version</small></span><span>9</span></div>
+  </div>
+  <span class="num">2</span>
+</section>
+
+<section class="page opener" style="background:var(--green)">
+  <svg viewBox="0 0 500 490" data-draw="key"></svg>
+  <span class="chip">Chapter 1</span>
+  <h2>One rack, three keys</h2>
+  <span class="num">3</span>
+</section>
+
+<section class="page text">
+  <span class="chip">Chapter 1</span>
+  <h2>One rack, three keys</h2>
+  <div class="cols">
+    <p class="lead">An app can hang while nothing in it is broken. The code is fine, the database is running, and every page still spins.</p>
+    <p>The usual reason is that requests share something scarce, and a few slow ones are holding all of it.</p>
+    <p>Picture a rack with three keys. Every request takes a key, uses the database and hangs the key back up. If the rack is empty, the request waits. It doesn't matter how small its own job is.</p>
+    <p>That rack is a <b>connection pool</b>, and each key is an open connection. Opening a connection takes time, so apps keep a few open and share them.</p>
+    <table>
+      <tr><th>In the picture</th><th>In your app</th></tr>
+      <tr><td>The rack</td><td>The connection pool, which lives inside your app</td></tr>
+      <tr><td>A key</td><td>One open connection to the database</td></tr>
+      <tr><td>Someone at the empty rack</td><td>A request waiting for a connection</td></tr>
+    </table>
+    <h3 style="break-before:column; margin-top:0">What the real one looks like</h3>
+    <p>In a Node app using Postgres, the whole rack is one line:</p>
+    <pre>new Pool({ max: 3, connectionTimeoutMillis: 0 })</pre>
+    <p><code>max</code> is the number of keys. We use 3 here to keep the sums easy. The library's default is 10.</p>
+    <p><code>connectionTimeoutMillis</code> is how long a request will wait for a key. The default is 0, and 0 means <i>forever</i>. That one setting is why the app hangs instead of showing an error.</p>
+    <div class="box">
+      <p class="label">Where the picture stops working</p>
+      <p>Real keys cost nothing to keep. Connections do. Postgres runs a separate process for each one, so a bigger rack puts more load on the database.</p>
+    </div>
+  </div>
+  <span class="num">4</span>
+</section>
+
+<section class="page opener" style="background:var(--peach)">
+  <svg viewBox="0 0 500 490" data-draw="queue"></svg>
+  <span class="chip">Chapter 2</span>
+  <h2>The line grows</h2>
+  <span class="num">5</span>
+</section>
+
+<section class="page text">
+  <span class="chip">Chapter 2</span>
+  <h2>The line grows</h2>
+  <div class="cols">
+    <p class="lead">Keep the traffic the same. Keep the three keys. Change only how long each query takes.</p>
+    <p>Say two requests arrive every second.</p>
+    <ol>
+      <li>Each query takes one second. Three keys can serve three requests a second, so nobody waits.</li>
+      <li>Queries start taking six seconds. Nothing else changes.</li>
+      <li>All three keys are out. Together they now serve one request every two seconds.</li>
+      <li>Four requests arrive in those two seconds, so the line grows by three.</li>
+      <li>After a minute, about 90 requests are waiting.</li>
+    </ol>
+    <p>The queries became six times slower. The wait didn't become six times longer. It went from nothing to a line that never stops growing, because requests now arrive faster than keys come back.</p>
+    <p>That's what makes this failure feel sudden. A pool that is slightly too busy and a pool that is badly overloaded both end the same way. One just takes longer.</p>
+    <figure>
+      <svg viewBox="0 0 420 225" data-draw="chart"></svg>
+      <figcaption>Requests waiting over one minute, with two arriving each second and three connections. Calculated, not measured.</figcaption>
+    </figure>
+    <h3>Why not just add keys?</h3>
+    <p>It's the obvious fix, and sometimes it's the right one. If queries are quick and traffic has simply grown, a bigger pool helps.</p>
+    <p>Here it only buys time. Serving two six-second queries every second takes twelve connections, and all twelve would be busy all the time. One more slow query and the line is back.</p>
+  </div>
+  <span class="num">6</span>
+</section>
+
+<section class="page opener" style="background:var(--violet)">
+  <svg viewBox="0 0 500 490" data-draw="untangle"></svg>
+  <span class="chip">Chapter 3</span>
+  <h2>Getting the keys back</h2>
+  <span class="num">7</span>
+</section>
+
+<section class="page text">
+  <span class="chip">Chapter 3</span>
+  <h2>Getting the keys back</h2>
+  <div class="cols">
+    <p class="lead">Find out who is holding the keys before you change anything.</p>
+    <h3>Check in this order</h3>
+    <ol>
+      <li><b>Is anyone waiting?</b> Log <code>pool.waitingCount</code>. If it stays at zero while the app hangs, the pool isn't your problem and this guide won't help.</li>
+      <li><b>What is slow?</b> Look for the query that takes the most total time. A quick query that runs constantly can hold more keys than one slow report.</li>
+      <li><b>Why is it slow?</b> Run <code>EXPLAIN</code> on it. A missing index is a good first guess.</li>
+    </ol>
+    <h3 style="break-before:column; margin-top:0">Then change one thing at a time</h3>
+    <table>
+      <tr><th>If you see</th><th>Change</th></tr>
+      <tr><td>One query taking most of the time</td><td>Fix that query, usually with an index</td></tr>
+      <tr><td>Requests waiting without end</td><td>Set <code>connectionTimeoutMillis</code>, so a full pool fails with a clear error</td></tr>
+      <tr><td>One query that sometimes runs away</td><td>Set <code>statement_timeout</code> in Postgres, which is off by default</td></tr>
+      <tr><td>Quick queries and a full pool</td><td>Raise <code>max</code>, then watch the load on the database</td></tr>
+    </table>
+    <div class="box">
+      <p class="label">Before you call it fixed</p>
+      <ul>
+        <li>The waiting count returns to zero at your busiest hour.</li>
+        <li>A full pool shows an error within seconds.</li>
+        <li>You can name the query that caused it.</li>
+      </ul>
+    </div>
+  </div>
+  <span class="num">8</span>
+</section>
+
+<section class="page text">
+  <span class="chip">Before you go</span>
+  <h2>What to remember</h2>
+  <div class="cols">
+    <h3>What this guide leaves out</h3>
+    <p>Slow queries aren't the only way to empty the rack. Code that takes a connection and never returns it does the same thing, and no index will fix that. Locks can also make a fast query wait. If the checks above come back clean, look there next.</p>
+    <h3 style="break-before:column; margin-top:0">The short version</h3>
+    <p class="lead">An app hangs when slow queries hold every connection and the other requests wait without a limit. Fix the query first. Then set a limit, so the next slow one costs you an error message instead of the whole app.</p>
+  </div>
+  <span class="num">9</span>
+</section>
+
+<script>
+/* Ink and paper. Paper is a flat cut-out with straight, faceted edges. Ink is one heavy brush line. */
+const INK = '#141413', PAPER = '#faf9f5';
+const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return (s - Math.floor(s)) * 2 - 1; };
+const soft = (x, s) => { const i = Math.floor(x), f = x - i, k = f * f * (3 - 2 * f); return hash(i + s) * (1 - k) + hash(i + 1 + s) * k; };
+const f1 = n => n.toFixed(1);
+function curve(p, closed = false) {                         // smooth path through every point, sampled evenly
+  const out = [], n = p.length, at = i => closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))];
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)], steps = Math.max(2, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 4));
+    for (let k = 0; k < steps; k++) { const t = k / steps, q = j => .5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3); out.push([q(0), q(1)]); }
+  }
+  out.push(at(closed ? n : n - 1)); return out;
+}
+const line = p => p.flatMap(([x, y], i) => { if (!i) return [[x, y]]; const [a, b] = p[i - 1], m = Math.max(1, Math.round(Math.hypot(x - a, y - b) / 4)); return Array.from({ length: m }, (_, k) => [a + (x - a) * (k + 1) / m, b + (y - b) * (k + 1) / m]); });
+function ink(p, w = 13, seed = 1, color = INK) {             // brush line: width breathes, ends taper, corners stay round
+  p = p.map(([x, y], i) => [x + soft(i / 11, seed * 71) * w * .13, y + soft(i / 11, seed * 71 + 400) * w * .13]);
+  const last = p.length - 1, width = i => w * (1 + .3 * soft(i / 16, seed * 33) + .08 * soft(i / 4, seed * 91)) * (.78 + .22 * Math.min(1, i / 9, (last - i) / 9));
+  return `<g stroke="${color}" stroke-linecap="round">${p.slice(1).map((q, i) => `<path d="M${p[i].map(f1).join(' ')}L${q.map(f1).join(' ')}" stroke-width="${width(i + .5).toFixed(2)}"/>`).join('')}</g>`;
+}
+const cut = (p, seed = 1, k = 4, color = PAPER) => `<path fill="${color}" d="M${p.map(([x, y], i) => `${f1(x + hash(i + seed * 13) * k)} ${f1(y + hash(i + seed * 13 + 50) * k)}`).join('L')}Z"/>`;
+const round = (cx, cy, r, n = 12) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(i / n * 6.283 + .2), cy + r * Math.sin(i / n * 6.283 + .2)]);
+const arc = (cx, cy, rx, ry, a, b, n = 22) => Array.from({ length: n + 1 }, (_, i) => { const t = (a + (b - a) * i / n) * 6.283; return [cx + rx * Math.cos(t), cy + ry * Math.sin(t)]; });
+
+// Hands are one or two continuous lines. Local units, fingers pointing up; place() moves, scales, turns and mirrors them.
+const place = (p, x, y, s = 1, turn = 0, flip = 1) => { const c = Math.cos(turn), n = Math.sin(turn); return p.map(([a, b]) => { a *= s * flip; b *= s; return [x + a * c - b * n, y + a * n + b * c]; }); };
+const HANDS = {
+  open: [[[-46, 178], [-56, 112], [-74, 58], [-88, 4], [-84, -22], [-68, -20], [-56, 30], [-50, 44], [-52, -10], [-54, -70], [-42, -88], [-28, -74], [-20, 24], [-16, 34], [-12, -30], [-10, -92], [4, -108], [18, -92], [16, 26], [20, 36], [28, -20], [38, -70], [52, -80], [62, -62], [56, 10], [54, 58], [62, 76], [92, 50], [118, 28], [132, 38], [122, 62], [88, 104], [58, 134], [50, 178]]],
+  grip: [[[-30, 170], [-44, 104], [-46, 44], [-26, -4], [14, -24], [62, -26], [84, -12], [66, 4], [22, 4], [70, 8], [92, 22], [72, 38], [24, 36], [70, 42], [88, 56], [68, 70], [24, 68], [58, 74], [74, 88], [54, 100], [22, 98], [18, 124], [26, 170]], [[-14, 52], [0, 22], [30, 6], [52, -30]]],
+  point: [[[-34, 180], [-46, 112], [-48, 56], [-30, 14], [-22, -40], [-20, -112], [-8, -130], [8, -114], [6, -40], [8, 8], [40, 2], [54, 16], [44, 34], [14, 34], [46, 34], [60, 48], [48, 66], [14, 64], [42, 66], [54, 80], [42, 96], [12, 96], [22, 130], [30, 180]], [[-26, 78], [-4, 52], [22, 40]]],
+};
+const hand = (kind, x, y, s, turn, flip, w = 13, seed = 60) => HANDS[kind].map((p, i) => ink(curve(place(p, x, y, s, turn, flip)), w, seed + i)).join('');
+const drawings = {
+  key: () => cut(round(318, 176, 172), 3, 8)
+    + ink(curve(arc(330, 100, 50, 47, .26, 1.27)), 16, 2) + ink(line([[331, 148], [328, 292]]), 17, 3) + ink(line([[330, 246], [378, 243]]), 15, 4) + ink(line([[329, 288], [368, 285]]), 15, 5)
+    + hand('open', 150, 372, 1.02, .38, 1, 12, 61),
+  queue: () => [0, 1, 2, 3].map(i => cut([[-20 + i * 92, 205 - i * 14], [52 + i * 92, 199 - i * 14], [56 + i * 92, 404], [-17 + i * 92, 408]], 5 + i, 5)).join('')
+    + ink(curve([[372, 412], [370, 300], [366, 175], [392, 88], [440, 62], [486, 92], [504, 180], [502, 300], [506, 412]]), 19, 6)
+    + ink(line([[-34, 414], [512, 411]]), 16, 7),
+  untangle: () => cut(round(168, 185, 158), 8, 8)
+    + ink(curve([[60, 210], [92, 108], [190, 88], [262, 160], [226, 258], [122, 272], [78, 190], [142, 118], [238, 128], [250, 226], [166, 286], [96, 236], [118, 152], [200, 140], [222, 208], [172, 244], [150, 200], [196, 178], [272, 246], [330, 330], [408, 386], [486, 396]]), 15, 9)
+    + ink(line([[448, 350], [492, 397], [446, 436]]), 16, 10),
+  chart: () => {
+    const x = s => 40 + s * 5.6, y = n => 186 - n * 1.62, t = (a, b, s, k = 'middle', c = INK, w = 400) => `<text x="${a}" y="${b}" text-anchor="${k}" font-family="Schibsted Grotesk" font-size="11" font-weight="${w}" fill="${c}">${s}</text>`;
+    return [30, 60, 90].map(n => `<path d="M40 ${y(n)}H376" stroke="#d9d4c6"/>` + t(32, y(n) + 4, n, 'end', '#6f6a5f')).join('') + ink(line([[40, 187], [378, 187]]), 2.2, 11)
+      + [0, 20, 40, 60].map(s => t(x(s), 206, s ? s + ' s' : '0', 'middle', '#6f6a5f')).join('')
+      + ink(line([[x(0), y(0) - 3], [x(60), y(0) - 3]]), 4, 12, '#5f978f') + ink(line([[x(0), y(0) - 3], [x(60), y(90)]]), 5, 13, '#c8653f')
+      + t(x(34), y(68), 'Six-second queries', 'end', '#a04a27', 600) + t(x(58), y(0) - 12, 'One-second queries', 'end', '#3f6f68', 600);
+  }
+};
+document.querySelectorAll('[data-draw]').forEach(el => el.innerHTML = drawings[el.dataset.draw]());
+// Any page whose text spills gets a red frame, so it can't be missed in a check.
+document.fonts.ready.then(() => document.querySelectorAll('.cols').forEach(c => { if (c.scrollWidth > c.clientWidth + 2 || c.scrollHeight > c.clientHeight + 2) c.closest('.page').style.outline = '12px solid red', c.closest('.page').style.outlineOffset = '-12px'; }));
+</script>
+</body>
+</html>
