@@ -1,6 +1,6 @@
 # Personal skills
 
-The repo contains 16 skills and shared instructions in core/AGENTS.md. The legacy branch preserves the previous set. Keep the checkout in place for global instruction links.
+The repo contains 17 skills and shared instructions in core/AGENTS.md. The legacy branch preserves the previous set. Keep the checkout in place for global instruction links.
 
 Use the README command to refresh installed skills after publishing changes. Verify discovery with `bunx skills add . --list`. Keep drafts concise and in first person. Show proposed skill changes in Markdown code blocks for approval.
 
@@ -12,12 +12,14 @@ designing-documents turns material into guides, playbooks and reports. Its templ
 
 engineering-novelty replaces generating-novel-ideas. It rules out obvious ideas first, carries mechanisms over from distant fields, then tests whether each idea works and is new. Compare it with the old version on the same problem before refining it further. Installed copies of generating-novel-ideas must be removed by hand after refreshing.
 
+matching-references is for any kind of work that has to match a reference. It makes agents match the craft exactly, replace what belongs to the owner and say what they can't match. David approved this wording, so don't rephrase it.
+
 Future review may refine designing-uis. The delivering-exceptional-work skill relies on automatic selection. Keep its invocation out of global instructions.
 
 core/AGENTS.md now makes agents name the expert method before substantial work, report shortcuts as they take them, and never build on failed or rejected work. delivering-exceptional-work backs this up with honesty about weak skills, a two-attempt limit on a failing method and an independent reviewer. David approved this wording, so don't rephrase it.
 
 A computer can have more than one Claude Code profile. Repeat the README's link and install steps for each `CLAUDE_CONFIG_DIR`. On Windows, symbolic links need Developer Mode.
 
-Every skill except explaining-concepts and designing-documents includes verbatim pstack excerpts. Keep the pinned sources and MIT notice in its PSTACK-LICENSE.txt when editing or distributing it.
+Every skill except explaining-concepts, designing-documents and matching-references includes verbatim pstack excerpts. Keep the pinned sources and MIT notice in its PSTACK-LICENSE.txt when editing or distributing it.
 
 Trap: installed copies in `~/.agents/skills` have CRLF line endings and the repo has LF, so `diff -r` reports every file as changed. Compare with `diff --strip-trailing-cr`.
