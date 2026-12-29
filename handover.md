@@ -12,7 +12,7 @@ designing-documents turns material into guides, playbooks and reports. Its templ
 
 engineering-novelty replaces generating-novel-ideas. It rules out obvious ideas first, carries mechanisms over from distant fields, then tests whether each idea works and is new. Compare it with the old version on the same problem before refining it further. Installed copies of generating-novel-ideas must be removed by hand after refreshing.
 
-matching-references is for any kind of work that has to match a reference. It makes agents match the craft exactly, replace what belongs to the owner and say what they can't match. David approved this wording, so don't rephrase it.
+matching-references is for any kind of work that has to match a reference. It makes agents match the craft exactly, replace what belongs to the owner and say what they can't match. When David says "destructure", they take the reference apart and teach him its principles instead of building. David approved this wording, so don't rephrase it.
 
 Future review may refine designing-uis. The delivering-exceptional-work skill relies on automatic selection. Keep its invocation out of global instructions.
 
