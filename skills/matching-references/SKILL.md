@@ -1,6 +1,6 @@
 ---
 name: matching-references
-description: Use for any kind of work when I give you a reference and want mine to look, sound, read, feel, move or work like it, when I say copy, clone, 1 of 1, exactly like, same style or inspired by, or when I ask you to destructure, study or learn from a reference. Not for destructuring variables in code.
+description: Use when I ask you to destructure anything, such as an essay, design, game or video, or to study or learn from a reference. Also use for any kind of work when I give you a reference and want mine to look, sound, read, feel, move or work like it, or when I say copy, clone, 1 of 1, exactly like, same style or inspired by. Not for destructuring variables in code.
 ---
 
 A reference is a standard to hit. When I say "copy this" or "1 of 1", I usually mean the craft: match what makes it work, as exactly as you can, in something that's mine. A vaguer version made to play it safe is a failure, because I can't tell caution from lack of skill.
