@@ -14,6 +14,10 @@ engineering-novelty replaces generating-novel-ideas. It rules out obvious ideas 
 
 Future review may refine designing-uis. The delivering-exceptional-work skill relies on automatic selection. Keep its invocation out of global instructions.
 
+core/AGENTS.md now makes agents name the expert method before substantial work, report shortcuts as they take them, and never build on failed or rejected work. delivering-exceptional-work backs this up with honesty about weak skills, a two-attempt limit on a failing method and an independent reviewer. David approved this wording, so don't rephrase it.
+
+A computer can have more than one Claude Code profile. Repeat the README's link and install steps for each `CLAUDE_CONFIG_DIR`. On Windows, symbolic links need Developer Mode.
+
 Every skill except explaining-concepts and designing-documents includes verbatim pstack excerpts. Keep the pinned sources and MIT notice in its PSTACK-LICENSE.txt when editing or distributing it.
 
 Trap: installed copies in `~/.agents/skills` have CRLF line endings and the repo has LF, so `diff -r` reports every file as changed. Compare with `diff --strip-trailing-cr`.
