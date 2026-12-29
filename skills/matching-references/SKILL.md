@@ -1,6 +1,6 @@
 ---
 name: matching-references
-description: Use for any kind of work when I give you a reference and want mine to look, sound, read, feel, move or work like it, or when I say copy, clone, 1 of 1, exactly like, same style or inspired by.
+description: Use for any kind of work when I give you a reference and want mine to look, sound, read, feel, move or work like it, when I say copy, clone, 1 of 1, exactly like, same style or inspired by, or when I ask you to destructure, study or learn from a reference. Not for destructuring variables in code.
 ---
 
 A reference is a standard to hit. When I say "copy this" or "1 of 1", I usually mean the craft: match what makes it work, as exactly as you can, in something that's mine. A vaguer version made to play it safe is a failure, because I can't tell caution from lack of skill.
@@ -27,6 +27,18 @@ The table shows the pattern. Work out the equivalent for anything else.
 My own work, and anything I have the right to reuse, can be matched completely. If one feature could go under either heading, ask about that one and carry on with the rest.
 
 Changing the surface doesn't make something ours. The same character with different hair is still that character. A new character drawn the same way is a match.
+
+## Destructure it
+
+When I say "destructure", I want to learn from the reference. Take it apart until you understand why it works, then give me the principles. Don't build anything unless I ask. If I also want something made, destructure first, then match.
+
+1. **Go to the source.** Study the original itself, not a summary of it. Look for what its makers said about how and why they made it, and what influenced them.
+2. **Take it apart.** Work from the whole down to the smallest details. For each part, say what it does and what would be lost without it.
+3. **Find the decisions.** Say what the maker chose, what they could have chosen instead and what the choice cost them.
+4. **Draw out the principles.** Write each one as a rule I could use on something completely different, with the evidence for it. Keep what you observed apart from what you're guessing.
+5. **Test them.** Check each principle against another work by the same maker, or a similar one. Fix or drop any that don't hold.
+
+Finish with the few principles that matter most, when to use them and when they'd fail. Follow `explaining-concepts` so I actually learn them.
 
 ## Find what makes it work
 
