@@ -2,6 +2,16 @@
 
 My agent skills and [global instructions](core/AGENTS.md).
 
+## Groups
+
+- **[thinking](skills/thinking):** work out what I want and whether it's the right problem.
+- **[quality](skills/quality):** hold the work to an expert's standard.
+- **[communicating](skills/communicating):** write, explain, draw and lay out documents.
+- **[code](skills/code):** write code and publish it.
+- **[interfaces](skills/interfaces):** design and build what people use.
+- **[games](skills/games):** design and model game characters.
+- **[skills](skills/skills):** write and improve these skills.
+
 ## Install skills
 
 Run this command to install or refresh all skills globally for Codex and Claude Code.
